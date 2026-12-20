@@ -1,0 +1,29 @@
+{
+  "name": "ai-chat-resume",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI 对话 Demo：client 为 React+TS+Vite 前端，server 为 Express 代理",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server start\" \"npm --prefix client run dev\"",
+    "stop": "node stop.js",
+    "build": "npm --prefix client run build",
+    "lint": "npm --prefix client run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm --prefix client run test",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "client/src/**/*.{ts,tsx}": "node client/node_modules/eslint/bin/eslint.js --config client/eslint.config.js --fix",
+    "*.{ts,tsx,js,mjs,cjs,json,css,md,html,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3"
+  }
+}
