@@ -2,6 +2,7 @@ node_modules/
 dist/
 coverage/
 .vercel/
+.netlify/
 .env
 .env.local
 *.log

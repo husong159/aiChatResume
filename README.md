@@ -182,6 +182,14 @@ ZHIPU_API_KEY=你的智谱 API Key
 
 > 本地开发仍用 `npm run dev`（Express 4000 + Vite 5173）；Vercel 上不运行 Express，而是走 `api/` 下的函数。
 
+## 部署到 Netlify
+
+`netlify.toml` 已配置好：构建时安装并构建 `client`，发布 `client/dist`；接口由 `netlify/functions/` 下的 Functions v2（`/api/models`、`/api/health`、`/api/chat/stream`）提供，同样复用 `server/core.js`，其中聊天接口通过 `ReadableStream` 做 SSE 流式返回。
+
+1. 把代码推送到 GitHub 仓库（确认 `.env` 没有被提交）
+2. 在 Netlify 导入该仓库即可，`netlify.toml` 会覆盖后台里的 Build command / Publish directory 设置（无需手动填）
+3. 在 Netlify 项目 Site configuration → Environment variables 添加 `ZHIPU_API_KEY`（可选 `MODEL`、`MODELS`、`MAX_CONTEXT_ROUNDS`），然后 Trigger deploy
+
 ## 几个实现上的点（面试可讲）
 
 1. **SSE 按行解析 + 缓冲区拼接**：一个网络 chunk 可能只给到半行 `data:`，所以每次把最后一行留到下一轮拼，避免丢字或 JSON 解析失败。

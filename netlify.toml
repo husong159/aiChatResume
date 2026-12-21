@@ -1,0 +1,17 @@
+# Netlify 部署配置
+# 前端是 Vite 单页应用（产物在 client/dist），接口由 netlify/functions 下的函数提供，
+# 复用 server/core.js 的代理逻辑（与本地 Express、Vercel 函数同一套代码）。
+
+[build]
+  command = "npm --prefix client ci && npm --prefix client run build"
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# 单页应用：任意前端路由回退到 index.html（不覆盖已有文件和函数路由）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
